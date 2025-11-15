@@ -1,14 +1,21 @@
 import cv2                      # OpenCV library for image processing
 import numpy as np              # NumPy for numerical operations
 import matplotlib.pyplot as plt # Matplotlib for plotting histograms and images
+from pathlib import Path
 
-# Step 1: Read the image
-image = cv2.imread('Project 1/Unequalized_Hawkes_Bay_NZ.jpg', cv2.IMREAD_GRAYSCALE)
+# Step 1: Define the script directory for relative paths
+script_dir = Path(__file__).resolve().parent
 
-# Check if image is loaded properly
-if image is None:
-    print("Error: Image not found or path is incorrect.")
-    exit()
+def load_image(filename, flag=cv2.IMREAD_GRAYSCALE):
+    img_path = script_dir / filename
+    print("Loading:", img_path)
+    img = cv2.imread(str(img_path), flag)
+    if img is None:
+        print("ERROR: Could not load image.")
+        exit()
+    return img
+# LOAD IMAGE
+image = load_image("Unequalized_Hawkes_Bay_NZ.jpg", cv2.IMREAD_GRAYSCALE)
 
 # Step 2: Calculate the original histogram
 hist_original = cv2.calcHist([image], [0], None, [256], [0, 256])

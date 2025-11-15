@@ -3,12 +3,21 @@
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-# Step 1: Load and convert image to grayscale
-image = cv2.imread('Project 3/input.jpg', cv2.IMREAD_GRAYSCALE)
-if image is None:
-    print("Error: Image not found.")
-    exit()
+# Step 1: Define the script directory for relative paths
+script_dir = Path(__file__).resolve().parent
+
+def load_image(filename, flag=cv2.IMREAD_GRAYSCALE):
+    img_path = script_dir / filename
+    print("Loading:", img_path)
+    img = cv2.imread(str(img_path), flag)
+    if img is None:
+        print("ERROR: Could not load image.")
+        exit()
+    return img
+# LOAD INPUT
+image = load_image("input.jpg", cv2.IMREAD_GRAYSCALE)
 
 # Step 2: Compute 2D FFT and shift zero frequency to center
 f = np.fft.fft2(image)

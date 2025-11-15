@@ -3,12 +3,21 @@
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-# Step 1: Read the input color image
-image = cv2.imread('Project 2/IMG_7763.jpg')
-if image is None:
-    print("Error: Image not found.")
-    exit()
+# Step 1: Define the script directory for relative paths
+script_dir = Path(__file__).resolve().parent
+
+def load_image(filename, flag=cv2.IMREAD_COLOR):
+    img_path = script_dir / filename
+    print("Loading:", img_path)
+    img = cv2.imread(str(img_path), flag)
+    if img is None:
+        print("ERROR: Could not load image.")
+        exit()
+    return img
+# LOAD COLOR IMAGE
+image = load_image("IMG_7763.jpg", cv2.IMREAD_COLOR)
 
 # Convert BGR (OpenCV default) to RGB for correct plotting
 # Required because matplotlib expects RGB, otherwise image colors look inverted
