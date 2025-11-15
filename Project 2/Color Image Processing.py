@@ -43,7 +43,7 @@ upper_red2 = np.array([180, 255, 255])
 
 mask1 = cv2.inRange(image_hsv, lower_red1, upper_red1)
 mask2 = cv2.inRange(image_hsv, lower_red2, upper_red2)
-mask = mask1 + mask2
+mask = mask1 | mask2
 
 segmented_red = cv2.bitwise_and(image_rgb, image_rgb, mask=mask)
 

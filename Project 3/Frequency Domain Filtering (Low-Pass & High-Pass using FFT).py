@@ -24,7 +24,7 @@ D0 = 50
 
 # Ideal Low Pass Filter
 ideal_lpf = np.zeros((rows, cols), np.float32)
-cv2.circle(ideal_lpf, (ccol, crow), D0, 1, thickness=-1)
+cv2.circle(ideal_lpf, (ccol, crow), D0, 1)
 
 # Ideal High Pass Filter (complement)
 ideal_hpf = 1 - ideal_lpf
